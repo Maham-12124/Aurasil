@@ -23,15 +23,18 @@ export function CategoryRow({
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  function handleRename(formData: FormData) {
+  function handleRename(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     setError(null);
     startTransition(async () => {
       try {
-        await renameCategory(id, formData);
+        const result = await renameCategory(id, formData);
+        if (!result.ok) return setError(result.error);
         setEditing(false);
         router.refresh();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong.");
+      } catch {
+        setError("Could not save. Check your connection and try again.");
       }
     });
   }
@@ -41,10 +44,11 @@ export function CategoryRow({
     setError(null);
     startTransition(async () => {
       try {
-        await deleteCategory(id);
+        const result = await deleteCategory(id);
+        if (!result.ok) return setError(result.error);
         router.refresh();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong.");
+      } catch {
+        setError("Could not delete. Check your connection and try again.");
       }
     });
   }
@@ -53,7 +57,7 @@ export function CategoryRow({
     return (
       <tr className="border-b border-border last:border-0">
         <td colSpan={3} className="px-4 py-4">
-          <form action={handleRename} className="max-w-md space-y-3">
+          <form onSubmit={handleRename} className="max-w-md space-y-3">
             <Input name="name" defaultValue={name} className="h-8 rounded-none" autoFocus />
             <ImagePicker name="image" defaultValue={image ?? undefined} />
             {error && <p className="text-xs text-destructive">{error}</p>}

@@ -1,6 +1,7 @@
 import { getAllOrders } from "@/lib/orders";
 import { formatPrice } from "@/lib/product-types";
 import { OrderStatusSelect } from "@/components/admin/order-status-select";
+import { PaymentCell } from "@/components/admin/payment-cell";
 
 export const revalidate = 0;
 
@@ -39,7 +40,12 @@ export default async function AdminOrdersPage() {
                 <td className="px-4 py-3">{order.items.length}</td>
                 <td className="px-4 py-3">{formatPrice(order.total)}</td>
                 <td className="px-4 py-3">
-                  {order.paymentMethod === "COD" ? "COD" : "Bank Transfer"}
+                  <PaymentCell
+                    orderId={order.id}
+                    paymentMethod={order.paymentMethod}
+                    paymentStatus={order.paymentStatus}
+                    paymentProofId={order.paymentProofId}
+                  />
                 </td>
                 <td className="px-4 py-3">
                   {new Date(order.createdAt).toLocaleDateString("en-PK", {

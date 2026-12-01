@@ -31,7 +31,7 @@ export default async function ProductPage({
       <nav className="mb-8 text-xs uppercase tracking-widest text-muted-foreground">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span className="mx-2">/</span>
-        <Link href="/products" className="hover:text-primary">All Jewelry</Link>
+        <Link href="/products" className="hover:text-primary">Shop All</Link>
         <span className="mx-2">/</span>
         <Link href={`/products?category=${product.category}`} className="hover:text-primary">
           {product.category}

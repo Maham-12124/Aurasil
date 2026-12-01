@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -64,10 +65,10 @@ export default function SignupPage() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-16 sm:px-6">
       <div className="mb-10 text-center">
-        <p className="font-heading text-2xl tracking-[0.15em] text-primary">AURASIL</p>
+        <div className="flex justify-center"><BrandLogo /></div>
         <h1 className="mt-4 font-heading text-3xl">Create Your Account</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Join Aurasil for order tracking and early access to new arrivals.
+          Join Felicity by Fatima for order tracking and early access to new arrivals.
         </p>
       </div>
 

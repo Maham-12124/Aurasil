@@ -4,6 +4,9 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { sendMail } from "@/lib/mailer";
 import { formatPrice } from "@/lib/product-types";
+import { BRAND_NAME } from "@/lib/brand";
+
+const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NOTIFY_EMAIL = "aurasil095@gmail.com";
@@ -158,7 +161,7 @@ export async function POST(request: Request) {
     const results = await Promise.allSettled([
       sendMail({
         to: order.email,
-        subject: `Your Aurasil order ${order.orderNumber} has been placed`,
+        subject: `Your ${BRAND_NAME} order ${order.orderNumber} has been placed`,
         html: `
           <p>Hi ${order.customerName},</p>
           <p>Thank you for your order! Here's a summary:</p>
@@ -166,6 +169,12 @@ export async function POST(request: Request) {
           <p><strong>Total: ${formatPrice(order.total)}</strong></p>
           <p>Payment method: ${order.paymentMethod === "COD" ? "Cash on Delivery" : "Bank Transfer"}</p>
           <p>Order Number: <strong>${order.orderNumber}</strong> — keep this to track your order.</p>
+          ${
+            order.paymentMethod === "BANK_TRANSFER"
+              ? `<p>To complete your order, transfer the total and upload a screenshot of the payment here:
+                 <a href="${SITE_URL}/order/${order.orderNumber}?email=${encodeURIComponent(order.email)}">Upload payment screenshot</a></p>`
+              : ""
+          }
         `,
       }),
       sendMail({

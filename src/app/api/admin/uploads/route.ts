@@ -16,6 +16,7 @@ export async function GET() {
   if (!session) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   const images = await prisma.uploadedImage.findMany({
+    where: { isPrivate: false },
     select: { id: true, mimeType: true, createdAt: true },
     orderBy: { createdAt: "desc" },
     take: 60,

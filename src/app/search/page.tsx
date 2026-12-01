@@ -35,7 +35,7 @@ export default async function SearchPage({
             No products found for &quot;{query}&quot;.
           </p>
           <Link href="/products" className="text-sm text-primary hover:underline">
-            Browse All Jewelry →
+            Browse All Products →
           </Link>
         </div>
       ) : (

@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
     // returned an empty 200 body.
     unoptimized: true,
   },
+  async redirects() {
+    // The Refund Policy page was renamed to Return Policy.
+    return [{ source: "/refund-policy", destination: "/return-policy", permanent: true }];
+  },
 };
 
 export default nextConfig;

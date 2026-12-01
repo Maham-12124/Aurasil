@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +22,7 @@ export default function TrackOrderPage() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-16 sm:px-6">
       <div className="mb-10 text-center">
-        <p className="font-heading text-2xl tracking-[0.15em] text-primary">AURASIL</p>
+        <div className="flex justify-center"><BrandLogo /></div>
         <h1 className="mt-4 font-heading text-3xl">Track Your Order</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Enter your Order Number and the email you used at checkout.

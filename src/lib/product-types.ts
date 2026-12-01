@@ -9,8 +9,8 @@ export type Category = string;
 export type Collection = "quiet-luxury-daily" | "desi-wedding-essentials";
 
 export const collectionLabels: Record<Collection, string> = {
-  "quiet-luxury-daily": "Quiet Luxury Daily Wear",
-  "desi-wedding-essentials": "Desi Wedding Essentials",
+  "quiet-luxury-daily": "Everyday Essentials",
+  "desi-wedding-essentials": "Occasion Edit",
 };
 
 export function formatPrice(price: number) {

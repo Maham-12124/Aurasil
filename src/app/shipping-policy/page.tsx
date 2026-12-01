@@ -1,7 +1,8 @@
 import { LegalPage } from "@/components/legal-page";
+import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata = {
-  title: "Shipping Policy — Aurasil",
+  title: `Shipping Policy | ${BRAND_NAME}`,
 };
 
 export default function ShippingPolicyPage() {

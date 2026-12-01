@@ -1,68 +1,77 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { X } from "lucide-react";
+import { BRAND_NAME } from "@/lib/brand";
 
 const MESSAGES = [
-  "Free Shipping Worldwide*",
-  "Chat With Us, We're Happy to Assist You",
-  "Nickel-Free & Water-Resistant Jewelry",
+  `♥ At ${BRAND_NAME}, what you see is exactly what you get ♥`,
+  "Chat with us, we're happy to assist you",
+  "Premium imported handbags & watches",
 ];
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Pakistan";
+const DISMISS_KEY = "ffb-topbar-dismissed";
+const listeners = new Set<() => void>();
+
+function readDismissed() {
+  try {
+    return sessionStorage.getItem(DISMISS_KEY) === "1";
+  } catch {
+    return false; // storage unavailable: just show the bar
+  }
+}
+
+function dismiss() {
+  try {
+    sessionStorage.setItem(DISMISS_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
 export function TopBar() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  // Server render always shows the bar; the client then hides it if the
+  // visitor already closed it this session.
+  const dismissed = useSyncExternalStore(subscribe, readDismissed, () => false);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setVisible(false);
-      const timeout = setTimeout(() => {
+      setTimeout(() => {
         setIndex((i) => (i + 1) % MESSAGES.length);
         setVisible(true);
       }, 250);
-      return () => clearTimeout(timeout);
-    }, 2500);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 
-  return (
-    <div className="relative isolate overflow-hidden">
-      <div className="bg-gingham absolute inset-0" />
-      <div className="absolute inset-0 bg-maroon-deep/80" />
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 text-[11px] text-[#f3e6d1] sm:px-6 lg:px-8">
-        <div className="flex items-center gap-4">
-          <a href="tel:+923364961393" className="hidden items-center gap-1.5 sm:flex hover:opacity-80">
-            <Phone className="h-3 w-3" />
-            +92 336 4961393
-          </a>
-          <a href="mailto:aurasil095@gmail.com" className="flex items-center gap-1.5 hover:opacity-80">
-            <Mail className="h-3 w-3" />
-            aurasil095@gmail.com
-          </a>
-        </div>
+  if (dismissed) return null;
 
+  return (
+    <div className="relative bg-gold text-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-center px-10 py-2.5 sm:px-12">
         <p
-          className="hidden uppercase tracking-widest transition-opacity duration-300 md:block"
+          className="text-center text-[11px] uppercase leading-relaxed tracking-[0.18em] transition-opacity duration-300 sm:text-xs"
           style={{ opacity: visible ? 1 : 0 }}
         >
           {MESSAGES[index]}
         </p>
-
-        <div className="flex items-center gap-4">
-          <a
-            href={MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 sm:flex hover:opacity-80"
-          >
-            <MapPin className="h-3 w-3" />
-            Location
-          </a>
-          <span className="uppercase tracking-widest">PKR</span>
-        </div>
       </div>
+      <button
+        onClick={dismiss}
+        aria-label="Close announcement"
+        className="absolute right-3 top-1/2 -translate-y-1/2 opacity-90 hover:opacity-100 sm:right-5"
+      >
+        <X className="h-4 w-4" />
+      </button>
     </div>
   );
 }

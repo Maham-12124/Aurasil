@@ -24,18 +24,18 @@ export function SaleCarousel({ products }: { products: Product[] }) {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="flex items-center gap-1.5 text-xs uppercase tracking-[0.3em] text-primary-foreground">
+          <p className="flex items-center gap-1.5 text-xs uppercase tracking-[0.3em] text-primary">
             <Flame className="h-3.5 w-3.5" />
             Limited Time
           </p>
-          <h2 className="mt-2 font-heading text-3xl text-primary-foreground">Hot Deals</h2>
+          <h2 className="mt-2 section-title text-2xl sm:text-3xl text-foreground">Hot Deals</h2>
         </div>
         <div className="flex items-center gap-3">
           <button
             type="button"
             aria-label="Previous deals"
             onClick={() => scrollByCards(-1)}
-            className="border border-primary-foreground/40 p-2 text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+            className="border border-foreground/30 p-2 text-foreground hover:bg-foreground hover:text-white"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -43,13 +43,13 @@ export function SaleCarousel({ products }: { products: Product[] }) {
             type="button"
             aria-label="Next deals"
             onClick={() => scrollByCards(1)}
-            className="border border-primary-foreground/40 p-2 text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+            className="border border-foreground/30 p-2 text-foreground hover:bg-foreground hover:text-white"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
           <Link
             href="/products?sale=true"
-            className="ml-2 hidden text-xs uppercase tracking-widest text-primary-foreground hover:underline sm:block"
+            className="ml-2 hidden text-xs uppercase tracking-widest text-foreground hover:underline sm:block"
           >
             All Deals →
           </Link>

@@ -52,7 +52,30 @@ model UploadedImage {
   id        String   @id @default(cuid())
   data      Bytes
   mimeType  String
+  isPrivate Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model BannerSlide {
+  id         String   @id @default(cuid())
+  image      String
+  heading    String?
+  subtext    String?
+  buttonText String?
+  buttonLink String?
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SiteSettings {
+  id            String   @id @default("default")
+  bankName      String   @default("Bank of Punjab")
+  accountTitle  String   @default("Fatima Yaqoob")
+  accountNumber String   @default("6010054872700016")
+  iban          String   @default("PK71BPUN6010054872700016")
+  updatedAt     DateTime @updatedAt
 }
 
 model Product {
@@ -97,11 +120,19 @@ enum PaymentMethod {
   BANK_TRANSFER
 }
 
+enum PaymentStatus {
+  UNPAID
+  PROOF_SUBMITTED
+  PAID
+}
+
 model Order {
   id            String        @id @default(cuid())
   orderNumber   String        @unique
   status        OrderStatus   @default(PENDING)
   paymentMethod PaymentMethod
+  paymentStatus  PaymentStatus @default(UNPAID)
+  paymentProofId String?
   customerName  String
   email         String
   phone         String

@@ -1,7 +1,8 @@
 import { LegalPage } from "@/components/legal-page";
+import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/brand";
 
 export const metadata = {
-  title: "Terms & Conditions — Aurasil",
+  title: `Terms & Conditions | ${BRAND_NAME}`,
 };
 
 export default function TermsPage() {
@@ -10,7 +11,7 @@ export default function TermsPage() {
       <div>
         <h2>General</h2>
         <p>
-          By using the Aurasil website and placing an order, you agree to the
+          By using the {BRAND_NAME} website and placing an order, you agree to the
           terms outlined here. We may update these terms from time to time;
           continued use of the site means you accept the current version.
         </p>
@@ -19,8 +20,8 @@ export default function TermsPage() {
       <div>
         <h2>Products</h2>
         <p>
-          All jewelry sold on Aurasil is artificial/fashion jewelry unless
-          stated otherwise on the product page. Colours may vary slightly
+          All handbags, watches and accessories sold on {BRAND_NAME} are as described
+          on the product page. Colours may vary slightly
           from photos due to screen settings and lighting.
         </p>
       </div>
@@ -55,7 +56,7 @@ export default function TermsPage() {
       <div>
         <h2>Contact</h2>
         <p>
-          Questions about these terms can be sent to aurasil095@gmail.com.
+          Questions about these terms can be sent to {CONTACT_EMAIL}.
         </p>
       </div>
     </LegalPage>

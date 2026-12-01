@@ -14,18 +14,18 @@ import { cartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/product-types";
 import { cn } from "@/lib/utils";
 
-// TODO: replace with the store's real bank account details before launch.
-const BANK_DETAILS = {
-  bankName: "Meezan Bank",
-  accountTitle: "Aurasil Jewelry",
-  accountNumber: "0123456789012",
-  iban: "PK00MEZN0000000123456789",
-  confirmationEmail: "aurasil095@gmail.com",
+export type BankDetails = {
+  bankName: string;
+  accountTitle: string;
+  accountNumber: string;
+  iban: string;
 };
 
 type PaymentMethod = "COD" | "BANK_TRANSFER";
 
-export function CheckoutForm() {
+// Bank details are edited by the admin under Admin -> Settings.
+export function CheckoutForm({ bankDetails }: { bankDetails: BankDetails }) {
+  const BANK_DETAILS = bankDetails;
   const router = useRouter();
   const { data: session } = useSession();
   const storedLines = useCartStore((s) => s.lines);
@@ -219,9 +219,10 @@ export function CheckoutForm() {
                 </div>
               </dl>
               <p className="mt-3 text-xs text-muted-foreground">
-                Please include your order number as the payment reference, and
-                email a screenshot of the transfer to{" "}
-                {BANK_DETAILS.confirmationEmail}.
+                Transfer the order total to this account and use your order number as the payment
+                reference. After you place the order you&apos;ll be asked to{" "}
+                <strong className="text-foreground">upload a screenshot of the transfer</strong>. We
+                confirm your order once the payment is verified.
               </p>
             </div>
           )}

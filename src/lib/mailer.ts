@@ -18,7 +18,7 @@ function getTransporter() {
 
 export async function sendMail(options: { to: string; subject: string; html: string }) {
   await getTransporter().sendMail({
-    from: `"Aurasil" <${process.env.GMAIL_USER}>`,
+    from: `"Felicity by Fatima" <${process.env.GMAIL_USER}>`,
     ...options,
   });
 }
