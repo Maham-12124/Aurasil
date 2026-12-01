@@ -15,23 +15,26 @@ export function AddCategoryForm() {
   const [pickerKey, setPickerKey] = useState(0);
   const [isPending, startTransition] = useTransition();
 
-  function handleSubmit(formData: FormData) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     setError(null);
     startTransition(async () => {
       try {
-        await createCategory(formData);
+        const result = await createCategory(formData);
+        if (!result.ok) return setError(result.error);
         setName("");
         formRef.current?.reset();
         setPickerKey((k) => k + 1); // remount ImagePicker to clear its preview
         router.refresh();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong.");
+      } catch {
+        setError("Could not add the category. Check your connection and try again.");
       }
     });
   }
 
   return (
-    <form ref={formRef} action={handleSubmit} className="max-w-md space-y-3 border border-border p-4">
+    <form ref={formRef} onSubmit={handleSubmit} className="max-w-md space-y-3 border border-border p-4">
       <div>
         <Input
           name="name"

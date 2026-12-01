@@ -2,10 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
 import { sendMail } from "@/lib/mailer";
 import { formatPrice, type Collection } from "@/lib/product-types";
+import { ActionError, toActionError, type ActionResult } from "@/lib/action-result";
+import { BRAND_NAME } from "@/lib/brand";
 
 const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
 
@@ -26,20 +29,21 @@ function parseProductForm(formData: FormData) {
   const description = String(formData.get("description") ?? "").trim();
   const finish = String(formData.get("finish") ?? "").trim();
   const stock = Number(formData.get("stock") ?? 0);
-  const isNew = formData.get("isNew") === "on";
+  const isNewRaw = formData.get("isNew");
+  const isNew = isNewRaw === "on" || isNewRaw === "true";
   const collections = formData
     .getAll("collections")
     .map(String)
     .filter((c): c is Collection => KNOWN_COLLECTIONS.includes(c as Collection));
 
-  if (!name) throw new Error("Product name is required.");
-  if (!slug) throw new Error("Slug is required.");
-  if (!category) throw new Error("Category is required.");
-  if (!Number.isFinite(price) || price <= 0) throw new Error("Price must be a positive number.");
-  if (!image) throw new Error("Image path is required.");
-  if (!description) throw new Error("Description is required.");
-  if (!finish) throw new Error("Finish is required.");
-  if (!Number.isFinite(stock) || stock < 0) throw new Error("Stock must be zero or more.");
+  if (!name) throw new ActionError("Product name is required.");
+  if (!slug) throw new ActionError("Slug is required.");
+  if (!category) throw new ActionError("Please choose a category (add one under Categories first).");
+  if (!Number.isFinite(price) || price <= 0) throw new ActionError("Price must be a positive number.");
+  if (!image) throw new ActionError("Please upload or choose a product image.");
+  if (!description) throw new ActionError("Description is required.");
+  if (!finish) throw new ActionError("Finish / material is required.");
+  if (!Number.isFinite(stock) || stock < 0) throw new ActionError("Stock must be zero or more.");
 
   return {
     name,
@@ -56,11 +60,11 @@ function parseProductForm(formData: FormData) {
   };
 }
 
-function revalidateStorefront(slug?: string) {
-  revalidatePath("/");
+function revalidateStorefront(...slugs: (string | undefined)[]) {
+  revalidatePath("/", "layout");
   revalidatePath("/products");
   revalidatePath("/admin/products");
-  if (slug) revalidatePath(`/products/${slug}`);
+  for (const slug of slugs) if (slug) revalidatePath(`/products/${slug}`);
 }
 
 async function notifySubscribersOfNewProduct(product: { name: string; slug: string; price: number }) {
@@ -71,9 +75,9 @@ async function notifySubscribersOfNewProduct(product: { name: string; slug: stri
     subscribers.map((subscriber) =>
       sendMail({
         to: subscriber.email,
-        subject: `New arrival on Aurasil: ${product.name}`,
+        subject: `New arrival at ${BRAND_NAME}: ${product.name}`,
         html: `
-          <p>A new piece just landed on Aurasil:</p>
+          <p>Something new just landed at ${BRAND_NAME}:</p>
           <h2>${product.name}</h2>
           <p>${formatPrice(product.price)}</p>
           <p><a href="${SITE_URL}/products/${product.slug}">View it here</a></p>
@@ -88,27 +92,42 @@ async function notifySubscribersOfNewProduct(product: { name: string; slug: stri
   });
 }
 
-export async function createProduct(formData: FormData) {
+export async function createProduct(formData: FormData): Promise<ActionResult> {
   await requireAdmin();
-  const data = parseProductForm(formData);
-
-  const product = await prisma.product.create({ data });
-  revalidateStorefront(data.slug);
-  await notifySubscribersOfNewProduct(product);
+  try {
+    const data = parseProductForm(formData);
+    const product = await prisma.product.create({ data });
+    revalidateStorefront(data.slug);
+    // Send subscriber emails after the response so a slow/blocked SMTP server
+    // can never make saving a product hang or fail.
+    after(() => notifySubscribersOfNewProduct(product).catch((e) => console.error(e)));
+  } catch (err) {
+    return toActionError(err);
+  }
   redirect("/admin/products");
 }
 
-export async function updateProduct(id: string, formData: FormData) {
+export async function updateProduct(id: string, formData: FormData): Promise<ActionResult> {
   await requireAdmin();
-  const data = parseProductForm(formData);
-
-  await prisma.product.update({ where: { id }, data });
-  revalidateStorefront(data.slug);
+  try {
+    const data = parseProductForm(formData);
+    const before = await prisma.product.findUnique({ where: { id }, select: { slug: true } });
+    if (!before) throw new ActionError("This product no longer exists.");
+    await prisma.product.update({ where: { id }, data });
+    revalidateStorefront(before.slug, data.slug);
+  } catch (err) {
+    return toActionError(err);
+  }
   redirect("/admin/products");
 }
 
-export async function deleteProduct(id: string) {
+export async function deleteProduct(id: string): Promise<ActionResult> {
   await requireAdmin();
-  const product = await prisma.product.delete({ where: { id } });
-  revalidateStorefront(product.slug);
+  try {
+    const product = await prisma.product.delete({ where: { id } });
+    revalidateStorefront(product.slug);
+    return { ok: true };
+  } catch (err) {
+    return toActionError(err, "Could not delete this product. Please try again.");
+  }
 }

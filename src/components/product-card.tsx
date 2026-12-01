@@ -10,7 +10,15 @@ import { useCartStore } from "@/lib/cart-store";
 import { useWishlistStore } from "@/lib/wishlist-store";
 import { cn } from "@/lib/utils";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  variant = "default",
+}: {
+  product: Product;
+  /** "dark": dark card with white text (used on light homepage sections). */
+  variant?: "default" | "dark";
+}) {
+  const dark = variant === "dark";
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const isSaved = useWishlistStore((s) => s.isSaved(product.id));
@@ -22,7 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
   const saved = mounted && isSaved;
 
   return (
-    <div className="group">
+    <div className={cn("group", dark && "bg-[#1a1a1a] text-white")}>
       <Link
         href={`/products/${product.slug}`}
         className="relative block aspect-[4/5] overflow-hidden bg-muted"
@@ -67,12 +75,14 @@ export function ProductCard({ product }: { product: Product }) {
           <Plus className="h-4 w-4" />
         </Button>
       </Link>
-      <Link href={`/products/${product.slug}`} className="mt-3 block">
-        <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
+      <Link href={`/products/${product.slug}`} className={cn("block", dark ? "px-3 pb-4 pt-3" : "mt-3")}>
+        <p className={cn("text-[11px] uppercase tracking-widest", dark ? "text-gold" : "text-muted-foreground")}>
           {product.category}
         </p>
         <h3 className="mt-1 font-heading text-base leading-snug">{product.name}</h3>
-        <p className="mt-1 text-sm text-foreground/80">{formatPrice(product.price)}</p>
+        <p className={cn("mt-1 text-sm", dark ? "text-white/90" : "text-foreground/80")}>
+          {formatPrice(product.price)}
+        </p>
       </Link>
     </div>
   );

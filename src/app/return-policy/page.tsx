@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
+import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata = {
-  title: "Refund Policy — Aurasil",
+  title: `Return Policy | ${BRAND_NAME}`,
 };
 
-export default function RefundPolicyPage() {
+export default function ReturnPolicyPage() {
   return (
-    <LegalPage kicker="After Your Order" title="Refund Policy">
+    <LegalPage kicker="After Your Order" title="Return Policy">
       <div>
         <h2>Returns</h2>
         <p>
@@ -28,7 +29,7 @@ export default function RefundPolicyPage() {
       </div>
 
       <div>
-        <h2>Refund Timeline</h2>
+        <h2>Return Timeline</h2>
         <p>
           Once a return is received and inspected, approved refunds are
           processed within 5–7 business days. Bank Transfer orders are

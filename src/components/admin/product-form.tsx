@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { collectionLabels, type Product } from "@/lib/product-types";
+import type { ActionResult } from "@/lib/action-result";
 
 const COLLECTIONS = Object.entries(collectionLabels) as [string, string][];
 
@@ -33,30 +34,39 @@ export function ProductForm({
 }: {
   product?: Product;
   categories: string[];
-  action: (formData: FormData) => Promise<void>;
+  action: (formData: FormData) => Promise<ActionResult>;
 }) {
   const [name, setName] = useState(product?.name ?? "");
   const [slug, setSlug] = useState(product?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(!!product);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const defaultCategory =
+    product?.category && categories.includes(product.category)
+      ? product.category
+      : product?.category ?? categories[0] ?? "";
 
-  function handleSubmit(formData: FormData) {
+  // onSubmit (not `action=`) so React does not auto-reset the form fields when
+  // the server returns a validation error — the admin keeps what they typed.
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     setError(null);
     startTransition(async () => {
       try {
-        await action(formData);
+        const result = await action(formData);
+        if (result && !result.ok) setError(result.error);
       } catch (err) {
-        // Server actions that call redirect() throw a special error that
-        // must keep propagating, not be treated as a form validation error.
+        // A successful save calls redirect(), which throws a special error
+        // that must keep propagating.
         if (err && typeof err === "object" && "digest" in err) throw err;
-        setError(err instanceof Error ? err.message : "Something went wrong.");
+        setError("Could not save. Check your connection and try again.");
       }
     });
   }
 
   return (
-    <form action={handleSubmit} className="max-w-2xl space-y-6">
+    <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">Name</Label>
@@ -89,7 +99,10 @@ export function ProductForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="space-y-2">
           <Label htmlFor="category">Category</Label>
-          <Select name="category" defaultValue={product?.category ?? categories[0] ?? ""}>
+          {categories.length === 0 && (
+            <p className="text-xs text-destructive">No categories yet — add one under Categories first.</p>
+          )}
+          <Select name="category" defaultValue={defaultCategory}>
             <SelectTrigger id="category" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -176,7 +189,7 @@ export function ProductForm({
       </div>
 
       <label className="flex items-center gap-2 text-sm">
-        <Checkbox name="isNew" defaultChecked={product?.isNew} />
+        <Checkbox name="isNew" value="on" defaultChecked={product?.isNew} />
         Mark as &quot;New Arrival&quot;
       </label>
 

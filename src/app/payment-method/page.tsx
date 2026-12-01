@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
+import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata = {
-  title: "Payment Method — Aurasil",
+  title: `Payment Method | ${BRAND_NAME}`,
 };
 
 export default function PaymentMethodPage() {
@@ -26,9 +27,11 @@ export default function PaymentMethodPage() {
         <p>
           Transfer the order total directly to our bank account. Full account
           details are shown at checkout once you select Bank Transfer as your
-          payment method. Please include your Order Number as the payment
-          reference and email a screenshot of the transfer to our support
-          email so we can confirm it quickly.
+          payment method. Please use your Order Number as the payment
+          reference. After placing the order, upload a screenshot of the
+          transfer on your order page (the link is also in your confirmation
+          email). We verify every payment and confirm your order once it is
+          received.
         </p>
       </div>
 

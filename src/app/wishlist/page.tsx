@@ -24,7 +24,7 @@ export default function WishlistPage() {
       {items.length === 0 ? (
         <div className="flex flex-col items-center gap-4 py-16 text-center">
           <p className="text-muted-foreground">You haven&apos;t saved anything yet.</p>
-          <Button nativeButton={false} className="rounded-none" render={<Link href="/products">Browse Jewelry</Link>} />
+          <Button nativeButton={false} className="rounded-none" render={<Link href="/products">Shop Now</Link>} />
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">

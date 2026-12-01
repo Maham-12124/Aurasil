@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -42,7 +43,7 @@ export function LoginForm() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-16 sm:px-6">
       <div className="mb-10 text-center">
-        <p className="font-heading text-2xl tracking-[0.15em] text-primary">AURASIL</p>
+        <div className="flex justify-center"><BrandLogo /></div>
         <h1 className="mt-4 font-heading text-3xl">Welcome Back</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Sign in to track orders and save your favourites.

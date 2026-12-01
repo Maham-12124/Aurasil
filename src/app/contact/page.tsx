@@ -1,8 +1,9 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import { BRAND_NAME, CONTACT_EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/brand";
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata = {
-  title: "Contact Us — Aurasil",
+  title: `Contact Us | ${BRAND_NAME}`,
 };
 
 export default function ContactPage() {
@@ -28,18 +29,18 @@ export default function ContactPage() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                Aurasil Studio, Lahore, Pakistan
+                {BRAND_NAME}, Lahore, Pakistan
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-primary" />
-                <a href="mailto:aurasil095@gmail.com" className="hover:text-primary">
-                  aurasil095@gmail.com
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary">
+                  {CONTACT_EMAIL}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
-                <a href="tel:+923364961393" className="hover:text-primary">
-                  +92 336 4961393
+                <a href={`tel:${PHONE_TEL}`} className="hover:text-primary">
+                  {PHONE_DISPLAY}
                 </a>
               </li>
             </ul>

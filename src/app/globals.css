@@ -11,6 +11,9 @@
   --color-maroon-deep: var(--maroon-deep);
   --color-tan: var(--tan);
   --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-beige: var(--beige);
+  --font-logo: var(--font-logo);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-sans);
   --font-heading: var(--font-heading);
@@ -53,79 +56,82 @@
 }
 
 :root {
-  /* Aurasil palette — pulled from the gingham reference: deep maroon check,
-     warm tan/parchment ground, muted antique gold accent. */
-  --maroon: #7a1f2b;
-  --maroon-deep: #4a1017;
-  --tan: #d9be94;
-  --gold: #b9922f;
+  /* Felicity by Fatima palette — muted antique gold on clean white, with
+     near-black type and a warm beige for section backgrounds. */
+  --gold: #a88b4f;
+  --gold-dark: #8c7240;
+  --beige: #f4eee6;
+  /* Legacy aliases (older classes still reference these names). */
+  --maroon: #8c7240;
+  --maroon-deep: #1a1a1a;
+  --tan: #e8dfd2;
 
-  --background: #faf3e6;
-  --foreground: #3a1014;
-  --card: #fffdf8;
-  --card-foreground: #3a1014;
-  --popover: #fffdf8;
-  --popover-foreground: #3a1014;
-  --primary: #7a1f2b;
-  --primary-foreground: #faf3e6;
-  --secondary: #d9be94;
-  --secondary-foreground: #3a1014;
-  --muted: #efe3cc;
-  --muted-foreground: #7a6650;
-  --accent: #b9922f;
-  --accent-foreground: #3a1014;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #a88b4f;
+  --primary-foreground: #ffffff;
+  --secondary: #f4eee6;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f4eee6;
+  --muted-foreground: #6b6359;
+  --accent: #a88b4f;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e2cfa8;
-  --input: #e2cfa8;
-  --ring: #b9922f;
+  --border: #e8dfd2;
+  --input: #ddd2c2;
+  --ring: #a88b4f;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.25rem;
-  --sidebar: #fffdf8;
-  --sidebar-foreground: #3a1014;
-  --sidebar-primary: #7a1f2b;
-  --sidebar-primary-foreground: #faf3e6;
-  --sidebar-accent: #efe3cc;
-  --sidebar-accent-foreground: #3a1014;
-  --sidebar-border: #e2cfa8;
-  --sidebar-ring: #b9922f;
+  --radius: 0rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #a88b4f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4eee6;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #e8dfd2;
+  --sidebar-ring: #a88b4f;
 }
 
 .dark {
-  --background: #2a0c10;
-  --foreground: #f3e6d1;
-  --card: #3a1014;
-  --card-foreground: #f3e6d1;
-  --popover: #3a1014;
-  --popover-foreground: #f3e6d1;
-  --primary: #d9be94;
-  --primary-foreground: #2a0c10;
-  --secondary: #4a1017;
-  --secondary-foreground: #f3e6d1;
-  --muted: #4a1017;
-  --muted-foreground: #cbb595;
-  --accent: #b9922f;
-  --accent-foreground: #2a0c10;
+  --background: #141414;
+  --foreground: #f4eee6;
+  --card: #1f1f1f;
+  --card-foreground: #f4eee6;
+  --popover: #1f1f1f;
+  --popover-foreground: #f4eee6;
+  --primary: #c2a66a;
+  --primary-foreground: #141414;
+  --secondary: #2a2621;
+  --secondary-foreground: #f4eee6;
+  --muted: #2a2621;
+  --muted-foreground: #b8ad9c;
+  --accent: #c2a66a;
+  --accent-foreground: #141414;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: #5a2028;
-  --input: #5a2028;
-  --ring: #b9922f;
+  --border: #3a342c;
+  --input: #3a342c;
+  --ring: #c2a66a;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: #3a1014;
-  --sidebar-foreground: #f3e6d1;
-  --sidebar-primary: #d9be94;
-  --sidebar-primary-foreground: #2a0c10;
-  --sidebar-accent: #4a1017;
-  --sidebar-accent-foreground: #f3e6d1;
-  --sidebar-border: #5a2028;
-  --sidebar-ring: #b9922f;
+  --sidebar: #1f1f1f;
+  --sidebar-foreground: #f4eee6;
+  --sidebar-primary: #c2a66a;
+  --sidebar-primary-foreground: #141414;
+  --sidebar-accent: #2a2621;
+  --sidebar-accent-foreground: #f4eee6;
+  --sidebar-border: #3a342c;
+  --sidebar-ring: #c2a66a;
 }
 
 @layer base {
@@ -139,38 +145,65 @@
     @apply font-sans;
   }
   h1, h2, h3, h4, .font-heading {
-    @apply font-heading tracking-tight;
+    @apply font-heading;
   }
 }
 
 @layer utilities {
-  /* Classic two-layer gingham check, drawn in CSS so it renders without
-     depending on the reference photo being present as an asset. */
+  /* Was a maroon gingham check; the new look uses a plain warm beige. */
   .bg-gingham {
-    background-color: var(--tan);
-    background-image:
-      linear-gradient(90deg, rgba(122, 31, 43, 0.55) 50%, transparent 50%),
-      linear-gradient(rgba(122, 31, 43, 0.55) 50%, transparent 50%);
-    background-size: 28px 28px;
-    background-blend-mode: multiply;
+    background-color: var(--beige);
   }
 
   .bg-gingham-photo {
-    background-image: url("/images/theme/gingham-pattern.jpg");
-    background-size: 480px;
-    background-repeat: repeat;
+    background-color: var(--beige);
+  }
+
+  /* "ACCESSORIZE YOUR STYLE"-style section headings. */
+  .section-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
   .animate-blink {
-    animation: aurasil-blink 1.2s ease-in-out infinite;
+    animation: brand-blink 1.2s ease-in-out infinite;
   }
 }
 
-@keyframes aurasil-blink {
+@keyframes brand-blink {
   0%, 100% {
     opacity: 1;
   }
   50% {
     opacity: 0.35;
   }
+}
+
+/* Homepage hero: the glass text card slides in from the direction the
+   carousel is moving, and the slide image does a slow zoom-out. */
+@keyframes hero-in-from-right {
+  from { opacity: 0; transform: translateX(72px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes hero-in-from-left {
+  from { opacity: 0; transform: translateX(-72px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-in-next { animation: hero-in-from-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-in-prev { animation: hero-in-from-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-rise { animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-zoom { animation: hero-zoom 6s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in-next, .hero-in-prev, .hero-rise, .hero-zoom { animation: none; }
 }

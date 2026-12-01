@@ -4,8 +4,16 @@ import { auth } from "@/auth";
 import { getOrderByOrderNumber } from "@/lib/orders";
 import { formatPrice } from "@/lib/product-types";
 import { Button } from "@/components/ui/button";
+import { PaymentProofUpload } from "@/components/payment-proof-upload";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const revalidate = 0;
+
+const PAYMENT_STATUS_LABELS: Record<string, string> = {
+  UNPAID: "Awaiting payment",
+  PROOF_SUBMITTED: "Screenshot received",
+  PAID: "Payment verified",
+};
 
 const STATUS_LABELS: Record<string, string> = {
   PENDING: "Pending",
@@ -29,8 +37,11 @@ export default async function OrderPage({
 }) {
   const { orderNumber } = await params;
   const { email } = await searchParams;
-  const order = await getOrderByOrderNumber(orderNumber);
-  const session = await auth();
+  const [order, session, bank] = await Promise.all([
+    getOrderByOrderNumber(orderNumber),
+    auth(),
+    getSiteSettings(),
+  ]);
 
   const authorized =
     order &&
@@ -59,6 +70,46 @@ export default async function OrderPage({
           We&apos;ve received your order — keep this page bookmarked to track it.
         </p>
       </div>
+
+      {order.paymentMethod === "BANK_TRANSFER" && (
+        <div className="mb-8 border border-gold bg-muted p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="section-title text-lg">Bank Transfer Payment</h2>
+            <span className="border border-foreground px-3 py-1 text-xs uppercase tracking-widest">
+              {PAYMENT_STATUS_LABELS[order.paymentStatus] ?? order.paymentStatus}
+            </span>
+          </div>
+          {order.paymentStatus === "PAID" ? (
+            <p className="mt-3 text-sm">Your payment has been verified. Thank you!</p>
+          ) : (
+            <>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Transfer <strong className="text-foreground">{formatPrice(order.total)}</strong> to the account
+                below, using <strong className="text-foreground">{order.orderNumber}</strong> as the reference,
+                then upload a screenshot of the transfer.
+              </p>
+              <dl className="mt-4 grid gap-2 bg-white p-4 text-sm sm:grid-cols-2">
+                <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">Bank</dt><dd>{bank.bankName}</dd></div>
+                <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">Account Title</dt><dd>{bank.accountTitle}</dd></div>
+                <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">Account Number</dt><dd className="break-all">{bank.accountNumber}</dd></div>
+                <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">IBAN</dt><dd className="break-all">{bank.iban}</dd></div>
+              </dl>
+              <div className="mt-5">
+                {order.paymentStatus === "PROOF_SUBMITTED" && (
+                  <p className="mb-3 text-sm text-green-700">
+                    We&apos;ve received your screenshot and will verify it shortly. You can upload a new one if needed.
+                  </p>
+                )}
+                <PaymentProofUpload
+                  orderNumber={order.orderNumber}
+                  email={order.email}
+                  hasProof={!!order.paymentProofId}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       <div className="border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
