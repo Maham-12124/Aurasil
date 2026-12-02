@@ -44,6 +44,11 @@ function parseProductForm(formData: FormData) {
   if (!description) throw new ActionError("Description is required.");
   if (!finish) throw new ActionError("Finish / material is required.");
   if (!Number.isFinite(stock) || stock < 0) throw new ActionError("Stock must be zero or more.");
+  if (compareAtPrice != null && (!Number.isFinite(compareAtPrice) || compareAtPrice <= price)) {
+    throw new ActionError(
+      "For a sale, the Original Price must be higher than the Price (sale price). Leave it empty if the product is not on sale.",
+    );
+  }
 
   return {
     name,

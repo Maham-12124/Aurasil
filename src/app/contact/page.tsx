@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { BRAND_NAME, CONTACT_EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/brand";
+import { BRAND_NAME, CONTACT_EMAIL, PHONES } from "@/lib/brand";
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata = {
@@ -37,11 +37,15 @@ export default function ContactPage() {
                   {CONTACT_EMAIL}
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-primary" />
-                <a href={`tel:${PHONE_TEL}`} className="hover:text-primary">
-                  {PHONE_DISPLAY}
-                </a>
+              <li className="flex items-start gap-2">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span className="flex flex-col gap-1">
+                  {PHONES.map((p) => (
+                    <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-primary">
+                      {p.display}
+                    </a>
+                  ))}
+                </span>
               </li>
             </ul>
           </div>

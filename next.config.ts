@@ -19,8 +19,11 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    // The Refund Policy page was renamed to Return Policy.
-    return [{ source: "/refund-policy", destination: "/return-policy", permanent: true }];
+    // Refund Policy -> Return Policy -> Exchange Policy. Keep old links working.
+    return [
+      { source: "/refund-policy", destination: "/exchange-policy", permanent: true },
+      { source: "/return-policy", destination: "/exchange-policy", permanent: true },
+    ];
   },
 };
 

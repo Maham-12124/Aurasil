@@ -148,6 +148,18 @@ export default async function OrderPage({
         </ul>
 
         <div className="mt-4 border-t border-border pt-4">
+          {order.total > order.subtotal && (
+            <>
+              <div className="flex justify-between text-sm text-muted-foreground">
+                <span>Subtotal</span>
+                <span>{formatPrice(order.subtotal)}</span>
+              </div>
+              <div className="mb-2 mt-1 flex justify-between text-sm text-muted-foreground">
+                <span>Delivery Charges</span>
+                <span>{formatPrice(order.total - order.subtotal)}</span>
+              </div>
+            </>
+          )}
           <div className="flex justify-between font-heading text-lg">
             <span>Total</span>
             <span>{formatPrice(order.total)}</span>

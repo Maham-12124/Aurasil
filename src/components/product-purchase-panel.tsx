@@ -8,6 +8,7 @@ import { formatPrice, type Product } from "@/lib/product-types";
 import { useCartStore } from "@/lib/cart-store";
 import { useWishlistStore } from "@/lib/wishlist-store";
 import { cn } from "@/lib/utils";
+import { DELIVERY_CHARGE } from "@/lib/brand";
 
 export function ProductPurchasePanel({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -87,7 +88,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Free shipping on orders over Rs 5,000 · Ships in 2–4 business days
+        Delivery charges Rs {DELIVERY_CHARGE} · Ships in 2–4 business days
       </p>
     </div>
   );

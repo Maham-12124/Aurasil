@@ -1,5 +1,5 @@
 import { LegalPage } from "@/components/legal-page";
-import { BRAND_NAME } from "@/lib/brand";
+import { BRAND_NAME, DELIVERY_CHARGE } from "@/lib/brand";
 
 export const metadata = {
   title: `Shipping Policy | ${BRAND_NAME}`,
@@ -28,8 +28,9 @@ export default function ShippingPolicyPage() {
       <div>
         <h2>Shipping Charges</h2>
         <p>
-          We currently offer free shipping on every order, nationwide — the
-          total shown at checkout is the total you pay.
+          A flat delivery charge of Rs {DELIVERY_CHARGE} applies to every order,
+          nationwide. It is added at checkout, so the total shown there is the
+          total you pay.
         </p>
       </div>
 

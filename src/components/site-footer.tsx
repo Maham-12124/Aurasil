@@ -5,8 +5,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import {
   BRAND_NAME,
   CONTACT_EMAIL,
-  PHONE_DISPLAY,
-  PHONE_TEL,
+  PHONES,
   SOCIAL_LINKS,
   WHATSAPP_LINK,
 } from "@/lib/brand";
@@ -80,11 +79,15 @@ export function SiteFooter({ categories = [] }: { categories?: string[] }) {
                 {CONTACT_EMAIL}
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4 shrink-0 text-gold" />
-              <a href={`tel:${PHONE_TEL}`} className="hover:text-primary">
-                {PHONE_DISPLAY}
-              </a>
+            <li className="flex items-start gap-2">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <span className="flex flex-col gap-1">
+                {PHONES.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-primary">
+                    {p.display}
+                  </a>
+                ))}
+              </span>
             </li>
           </ul>
 
@@ -133,7 +136,7 @@ export function SiteFooter({ categories = [] }: { categories?: string[] }) {
             <li><Link href="/track" className="text-muted-foreground hover:text-primary">Track Order</Link></li>
             <li><Link href="/payment-method" className="text-muted-foreground hover:text-primary">Payment Method</Link></li>
             <li><Link href="/shipping-policy" className="text-muted-foreground hover:text-primary">Shipping Policy</Link></li>
-            <li><Link href="/return-policy" className="text-muted-foreground hover:text-primary">Return Policy</Link></li>
+            <li><Link href="/exchange-policy" className="text-muted-foreground hover:text-primary">Exchange Policy</Link></li>
             <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms &amp; Conditions</Link></li>
           </ul>
         </div>

@@ -13,6 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { cartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/product-types";
 import { cn } from "@/lib/utils";
+import { DELIVERY_CHARGE } from "@/lib/brand";
 
 export type BankDetails = {
   bankName: string;
@@ -266,9 +267,13 @@ export function CheckoutForm({ bankDetails }: { bankDetails: BankDetails }) {
           <span>Subtotal</span>
           <span>{formatPrice(total)}</span>
         </div>
+        <div className="mt-2 flex justify-between text-sm text-muted-foreground">
+          <span>Delivery Charges</span>
+          <span>{lines.length ? formatPrice(DELIVERY_CHARGE) : formatPrice(0)}</span>
+        </div>
         <div className="mt-2 flex justify-between font-heading text-lg">
           <span>Total</span>
-          <span>{formatPrice(total)}</span>
+          <span>{formatPrice(lines.length ? total + DELIVERY_CHARGE : 0)}</span>
         </div>
       </div>
     </form>
