@@ -116,7 +116,7 @@ export function ProductForm({
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="price">Price (Rs)</Label>
+          <Label htmlFor="price">Price (Rs) — selling / sale price</Label>
           <Input
             id="price"
             name="price"
@@ -141,7 +141,7 @@ export function ProductForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="compareAtPrice">Compare-at Price (optional)</Label>
+          <Label htmlFor="compareAtPrice">Original Price before sale (optional)</Label>
           <Input
             id="compareAtPrice"
             name="compareAtPrice"
@@ -149,6 +149,9 @@ export function ProductForm({
             min={1}
             defaultValue={product?.compareAtPrice ?? ""}
           />
+          <p className="text-xs text-muted-foreground">
+            To put this product on Sale, enter its old price here (higher than Price). Leave empty if not on sale.
+          </p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="finish">Finish / Material</Label>

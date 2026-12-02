@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="31" fill="#7a1f2b" stroke="#b9922f" stroke-width="2" />
+  <circle cx="32" cy="32" r="31" fill="#a88b4f" stroke="#8c7240" stroke-width="2" />
   <text
     x="32"
     y="43"
@@ -7,6 +7,6 @@
     font-family="Georgia, 'Times New Roman', serif"
     font-size="32"
     font-weight="600"
-    fill="#faf3e6"
-  >A</text>
+    fill="#ffffff"
+  >F</text>
 </svg>

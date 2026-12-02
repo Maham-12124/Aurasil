@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { sendMail } from "@/lib/mailer";
 import { formatPrice } from "@/lib/product-types";
-import { BRAND_NAME } from "@/lib/brand";
+import { BRAND_NAME, DELIVERY_CHARGE } from "@/lib/brand";
 
 const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
 
@@ -103,7 +103,8 @@ export async function POST(request: Request) {
       lineTotal: product.price * quantity,
     };
   });
-  const total = orderItemsData.reduce((sum, item) => sum + item.lineTotal, 0);
+  const subtotal = orderItemsData.reduce((sum, item) => sum + item.lineTotal, 0);
+  const total = subtotal + DELIVERY_CHARGE;
 
   let orderNumber = "";
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -147,7 +148,7 @@ export async function POST(request: Request) {
           address,
           city,
           notes,
-          subtotal: total,
+          subtotal,
           total,
           userId: session?.user?.id ?? null,
           items: { create: orderItemsData },
@@ -166,6 +167,7 @@ export async function POST(request: Request) {
           <p>Hi ${order.customerName},</p>
           <p>Thank you for your order! Here's a summary:</p>
           ${orderItemsHtml(order.items)}
+          <p>Subtotal: ${formatPrice(order.subtotal)}<br/>Delivery: ${formatPrice(order.total - order.subtotal)}</p>
           <p><strong>Total: ${formatPrice(order.total)}</strong></p>
           <p>Payment method: ${order.paymentMethod === "COD" ? "Cash on Delivery" : "Bank Transfer"}</p>
           <p>Order Number: <strong>${order.orderNumber}</strong> — keep this to track your order.</p>
@@ -183,6 +185,7 @@ export async function POST(request: Request) {
         html: `
           <p><strong>${order.customerName}</strong> (${order.email}, ${order.phone}) just placed an order.</p>
           ${orderItemsHtml(order.items)}
+          <p>Subtotal: ${formatPrice(order.subtotal)}<br/>Delivery: ${formatPrice(order.total - order.subtotal)}</p>
           <p><strong>Total: ${formatPrice(order.total)}</strong></p>
           <p>Payment method: ${order.paymentMethod === "COD" ? "Cash on Delivery" : "Bank Transfer"}</p>
           <p>Shipping to: ${order.address}, ${order.city}</p>

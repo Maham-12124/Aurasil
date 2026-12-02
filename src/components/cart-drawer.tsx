@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { cartCount, cartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/product-types";
+import { DELIVERY_CHARGE } from "@/lib/brand";
 
 export function CartDrawer() {
   const { lines, isOpen, close, removeItem, setQuantity } = useCartStore();
@@ -100,6 +101,9 @@ export function CartDrawer() {
                 <span className="text-muted-foreground">Subtotal</span>
                 <span className="font-heading text-lg">{formatPrice(total)}</span>
               </div>
+              <p className="-mt-1 w-full text-xs text-muted-foreground">
+                + Rs {DELIVERY_CHARGE} delivery charges at checkout
+              </p>
               <Button
                 nativeButton={false}
                 className="w-full rounded-none py-6 text-xs uppercase tracking-widest"
